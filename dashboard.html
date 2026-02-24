@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexus — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #07080d;
+      --panel: #0e1018;
+      --border: rgba(255,255,255,0.07);
+      --accent: #6c63ff;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 30% 30%, rgba(108,99,255,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      max-width: 440px;
+      width: 90%;
+      animation: fadeUp 0.5s ease;
+    }
+    .avatar {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--accent), #ff6b6b);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 28px; font-weight: 800;
+      color: #fff;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 40px rgba(108,99,255,0.35);
+    }
+    h1 { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.3);
+      color: #a78bfa;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      margin-bottom: 28px;
+    }
+    .logout-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover { border-color: var(--accent); color: var(--text); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar" id="avatar">?</div>
+    <h1>Welcome back, <span id="username">User</span>!</h1>
+    <p id="email-display">you@example.com</p>
+    <div class="badge">✓ Authenticated</div>
+    <br>
+    <button class="logout-btn" onclick="logout()">Sign Out</button>
+  </div>
+
+  <script>
+    const user = JSON.parse(sessionStorage.getItem('user') || 'null');
+    if (!user) { window.location.href = '/'; }
+    else {
+      document.getElementById('username').textContent = user.name;
+      document.getElementById('email-display').textContent = user.email;
+      document.getElementById('avatar').textContent = user.name[0].toUpperCase();
+    }
+    function logout() {
+      sessionStorage.removeItem('user');
+      window.location.href = '/';
+    }
+  </script>
+</body>
+</html>
